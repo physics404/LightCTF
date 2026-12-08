@@ -1,0 +1,17 @@
+name: LightCTF
+version: '${version}'
+
+main: fr.physxlab.lightCTF.LightCTF
+api-version: '26.3'
+load: POSTWORLD
+
+commands:
+  ctf:
+    description: "Lance la partie de CTF"
+    usage: "/ctf"
+    permission: lightctf.admin
+
+permissions:
+  lightctf.admin:
+    description: "Accès aux commandes d'administration du CTF"
+    default: op

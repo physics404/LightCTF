@@ -1,0 +1,157 @@
+# Monde dans lequel se joue la partie
+world: ctf
+
+# Nombre de drapeaux à capturer pour gagner
+score-to-win: 3
+
+# Secondes avant le retour au lobby une fois la partie gagnée
+end-delay: 10
+
+# Spawn du lobby (format "x, y, z" ou "x, y, z, yaw, pitch")
+# Les joueurs y sont envoyés en arrivant et à la fin de chaque partie
+lobby-spawn: "-3.87, -60.00, -34.36"
+
+# Coordonnées au format "x, y, z" (ou "x, y, z, yaw, pitch")
+# npc-spawn : PNJ qui donne les kits à cette équipe
+teams:
+  red:
+    players-spawn:
+      - "-0.67, -60.00, -94.05"
+    flag-spawn: "25.41, -59.00, -91.53"
+    npc-spawn: "3.64, -60.00, -85.43"
+  blue:
+    players-spawn:
+      - "24.39, -60.00, 43.20"
+    flag-spawn: "-1.77, -59.00, 42.50"
+    npc-spawn: "20.44, -60.00, 36.58"
+
+# Kits proposés par le PNJ. Ajoute/modifie/supprime autant de kits que tu veux.
+#   name        : nom affiché (codes couleur avec &)
+#   icon        : objet affiché dans le menu
+#   description : lignes sous le nom dans le menu
+#   items       : "OBJET" ou "OBJET quantité" (noms Minecraft, ex: IRON_SWORD)
+#   armor       : pièces d'armure, mises automatiquement dans le bon emplacement
+#                 (évite les casques : le drapeau se porte sur la tête)
+#   effects     : "EFFET" ou "EFFET niveau", durée infinie (ex: speed, strength)
+# Le joueur reçoit son 1er kit tout de suite et le récupère à chaque mort.
+# Il peut changer de kit au PNJ : le nouveau kit est donné à la prochaine réapparition.
+kits:
+  ninja:
+    name: "&8Ninja"
+    icon: IRON_SWORD
+    description:
+      - "&7Rapide et discret"
+      - "&7Parfait pour voler le drapeau"
+    items:
+      - "IRON_SWORD"
+      - "ENDER_PEARL 3"
+      - "COOKED_BEEF 8"
+    armor:
+      - "LEATHER_CHESTPLATE"
+      - "LEATHER_BOOTS"
+    effects:
+      - "speed 2"
+      - "jump_boost 1"
+
+  brute:
+    name: "&cBrute"
+    icon: IRON_AXE
+    description:
+      - "&7Lent mais très résistant"
+      - "&7Idéal pour défendre la base"
+    items:
+      - "IRON_AXE"
+      - "SHIELD"
+      - "COOKED_BEEF 8"
+    armor:
+      - "IRON_CHESTPLATE"
+      - "IRON_LEGGINGS"
+      - "IRON_BOOTS"
+    effects:
+      - "slowness 1"
+      - "resistance 1"
+
+  medecin:
+    name: "&aMédecin"
+    icon: GOLDEN_APPLE
+    description:
+      - "&7Se soigne en continu"
+      - "&7Soutient son équipe"
+    items:
+      - "STONE_SWORD"
+      - "GOLDEN_APPLE 4"
+      - "COOKED_BEEF 8"
+    armor:
+      - "CHAINMAIL_CHESTPLATE"
+      - "CHAINMAIL_BOOTS"
+    effects:
+      - "regeneration 1"
+
+  archer:
+    name: "&eArcher"
+    icon: BOW
+    description:
+      - "&7Attaque à distance"
+      - "&7Couvre ses coéquipiers"
+    items:
+      - "BOW"
+      - "ARROW 48"
+      - "WOODEN_SWORD"
+      - "COOKED_BEEF 8"
+    armor:
+      - "LEATHER_CHESTPLATE"
+      - "LEATHER_LEGGINGS"
+    effects:
+      - "speed 1"
+
+  chevalier:
+    name: "&bChevalier"
+    icon: DIAMOND_SWORD
+    description:
+      - "&7Gros dégâts au corps à corps"
+      - "&7Pas d'effet spécial"
+    items:
+      - "DIAMOND_SWORD"
+      - "COOKED_BEEF 8"
+    armor:
+      - "CHAINMAIL_CHESTPLATE"
+      - "IRON_LEGGINGS"
+      - "CHAINMAIL_BOOTS"
+
+  pecheur:
+    name: "&3Pêcheur"
+    icon: FISHING_ROD
+    description:
+      - "&7Attrape et repousse les ennemis"
+      - "&7Gêne les porteurs de drapeau"
+    items:
+      - "STONE_SWORD"
+      - "FISHING_ROD"
+      - "SNOWBALL 16"
+      - "COOKED_BEEF 8"
+    armor:
+      - "LEATHER_CHESTPLATE"
+      - "IRON_BOOTS"
+    effects:
+      - "speed 1"
+
+# Scoreboard (sidebar à droite de l'écran). Codes couleur avec &.
+# 15 lignes max. Placeholders disponibles :
+#   {score_red} {score_blue}     points de chaque équipe
+#   {players_red} {players_blue} nombre de joueurs dans chaque équipe
+#   {score_to_win}               points pour gagner
+#   {players}                    joueurs connectés
+#   {state}                      état de la partie (textes ci-dessous)
+scoreboard:
+  title: "&6&lLightCTF"
+  lines:
+    - "&7{state}"
+    - ""
+    - "&c&lRouge &f{score_red}&7/{score_to_win} &8({players_red} joueurs)"
+    - "&9&lBleu &f{score_blue}&7/{score_to_win} &8({players_blue} joueurs)"
+    - ""
+    - "&7Connectés : &f{players}"
+  states:
+    WAITING: "En attente..."
+    INGAME: "Partie en cours"
+    ENDING: "Partie terminée"

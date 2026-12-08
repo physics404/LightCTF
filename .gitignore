@@ -1,0 +1,6 @@
+.claude
+.idea
+.gradle
+run/
+bin
+build
